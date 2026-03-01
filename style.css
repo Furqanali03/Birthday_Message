@@ -1,0 +1,148 @@
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Courier New', monospace;
+  color: #00ff88;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.terminal {
+  width: 90%;
+  max-width: 800px;
+  height: 70vh;
+  border: 2px solid #00ff88;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0,255,136,0.4);
+}
+
+.line {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background: #00ff88;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hidden {
+  display: none;
+}
+
+#surpriseBtn {
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 18px;
+  background: #00ff88;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(0,255,136,0.6);
+  transition: transform 0.2s;
+}
+
+#surpriseBtn:hover {
+  transform: scale(1.05);
+}
+
+#finalMessage {
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1s ease-in;
+}
+
+#finalMessage h1 {
+  font-size: 48px;
+  color: #00ff88;
+  margin-bottom: 20px;
+}
+
+#finalMessage p {
+  font-size: 26px;
+  line-height: 1.6;
+}
+
+.emojis {
+  font-size: 40px;
+  margin-top: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =====================
+   MOBILE RESPONSIVE
+===================== */
+
+@media (max-width: 768px) {
+
+  body {
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+
+  .terminal {
+    width: 95%;
+    height: 65vh;
+    padding: 25px;
+    font-size: 14px;
+  }
+
+  .cursor {
+    height: 16px;
+  }
+
+  #surpriseBtn {
+    width: 90%;
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  #finalMessage h1 {
+    font-size: 32px;
+  }
+
+  #finalMessage p {
+    font-size: 20px;
+  }
+
+  .emojis {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .terminal {
+    height: 60vh;
+    font-size: 13px;
+  }
+
+  #finalMessage h1 {
+    font-size: 26px;
+  }
+
+  #finalMessage p {
+    font-size: 18px;
+  }
+
+  .emojis {
+    font-size: 28px;
+  }
+}
